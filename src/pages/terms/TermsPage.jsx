@@ -1,0 +1,16 @@
+import { Link } from 'react-router-dom';
+import React from 'react';
+import LegalPage from '../../components/layout/LegalPage';
+import { contactPath, privacyPath } from '../../navigation/paths';
+const sections = [
+ {id:'sms',title:'SMS terms and conditions',body:<><p>By voluntarily consenting to SMS communications, you agree to receive text messages from Tuzla Transport LLC at the phone number you provide. SMS opt-in consent and phone numbers collected for SMS purposes will not be shared with third parties or affiliates for marketing purposes.</p><h3>Message frequency</h3><p>Frequency may vary depending on your interactions with us.</p><h3>Costs and opt-out</h3><p>Message and data rates may apply. Reply STOP to opt out at any time. Consent is not a condition of purchase.</p><h3>Support</h3><p>Reply HELP to a message or visit our <Link to={contactPath}>Contact Us page</Link> for assistance.</p><h3>Data sharing</h3><p>Information obtained as part of SMS consent will not be shared with third parties for marketing purposes. See our <Link to={privacyPath}>Privacy Policy</Link>.</p></>},
+ {id:'scope',title:'App development services',body:<p>Where separately contracted, these terms cover consultation, planning, analysis, design, coding, testing, deployment, maintenance and support as mutually agreed in writing.</p>},
+ {id:'responsibilities',title:'Client responsibilities',body:<p>The client agrees to provide timely access to required resources, documentation and personnel and to ensure that supplied information is accurate.</p>},
+ {id:'payments',title:'Payments and fees',body:<p>Payment terms are set out in the applicable proposal or contract. Any late-payment charges must be specified in the agreement and permitted by applicable law.</p>},
+ {id:'ip',title:'Intellectual property',body:<p>Ownership of code, designs and project materials is governed by the written agreement. Where agreed, ownership transfers after full payment, subject to applicable third-party licenses and retained rights.</p>},
+ {id:'confidentiality',title:'Confidentiality',body:<p>Both parties agree to protect confidential project information and not disclose it to unauthorized parties, subject to applicable legal obligations and the written agreement.</p>},
+ {id:'liability',title:'Liability',body:<p>Any limitations on indirect, incidental or consequential damages are subject to applicable law and the terms of the signed agreement.</p>},
+ {id:'termination',title:'Termination',body:<p>Either party may terminate an engagement by written notice in accordance with the signed agreement. Completed work may be billable as specified in that agreement.</p>},
+ {id:'contact',title:'Contact',body:<p>For questions regarding these terms, please use our <Link to={contactPath}>Contact Us page</Link>. Tuzla Transport LLC, Fort Worth, Texas.</p>}
+];
+export default function TermsPage(){return <LegalPage kind="terms" title="Terms and Conditions" intro="These terms describe SMS communications and separately contracted app development services offered by Tuzla Transport LLC." sections={sections}/>;}

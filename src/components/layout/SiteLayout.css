@@ -1,0 +1,10 @@
+/* Desktop header/footer styling stays in the existing shared stylesheet. */
+@media (max-width: 850px) {
+  .nav { flex-wrap: wrap; }
+  .nav nav { flex-wrap: wrap; gap: 12px; }
+  .nav nav a.nav-primary-link:not(.cta-s) { display: inline-block; }
+}
+@media (max-width: 480px) {
+  .nav nav { width: 100%; justify-content: space-between; }
+}
+.nav nav a[href$="/shippers"][aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }

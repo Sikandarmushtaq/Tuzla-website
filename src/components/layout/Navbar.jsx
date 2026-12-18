@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import React from 'react';
-import { homePath, shippersPath, contactPath, carriersPath, privacyPath } from '../../navigation/paths';
+import { homePath, shippersPath, contactPath, carriersPath, privacyPath, smsPath } from '../../navigation/paths';
 
 export default function Navbar({ page = 'home' }) {
   const home = page === 'home';
@@ -15,6 +15,7 @@ export default function Navbar({ page = 'home' }) {
         <Link className="nav-primary-link" to={shippersPath} aria-current={page === 'shippers' ? 'page' : undefined}>Shippers</Link>
         <Link className="nav-primary-link" to={carriersPath} aria-current={page === 'carriers' ? 'page' : undefined}>Carriers</Link>
         <Link className="nav-primary-link" to={privacyPath} aria-current={page === 'privacy' ? 'page' : undefined}>Privacy Policy</Link>
+        <Link className="nav-primary-link" to={smsPath} aria-current={page === 'sms' ? 'page' : undefined}>SMS Updates</Link>
         <Link className="cta-s" to={contactPath} aria-current={page === 'contact' ? 'page' : undefined}>Contact Us</Link>
       </nav>
     </header>

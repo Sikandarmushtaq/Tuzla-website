@@ -33,6 +33,8 @@ function HeroSection3D({ ready = true, onSceneReady }) {
     const scene = new THREE.Scene();
     let environment;
     let cleanup = null;
+    let brandImage = null;
+    let applyBrandImage = null;
     try {
     scene.background = new THREE.Color('#d9c5a9');
     scene.fog = new THREE.FogExp2('#d9c5a9', .016);
@@ -283,13 +285,25 @@ function HeroSection3D({ ready = true, onSceneReady }) {
     for(const z of [-.82,-.12,.12,.82])box(truck,.07,2.5,.045,-6.70,2.39,z,black);
     for(const z of [-.8,.8])box(truck,.08,.15,.26,-6.71,.93,z,tailLight);
     box(truck,.16,.18,2.16,-6.67,.67,0,chrome);
-    // Side wordmark generated as a texture (not a third-party logo).
+    // Side wordmark and existing company logo share the same trailer texture.
     const logoCanvas=document.createElement('canvas');logoCanvas.width=1024;logoCanvas.height=256;
     const c=logoCanvas.getContext('2d');
     if(c){
       c.fillStyle='#f7eee0';c.font='bold 112px Georgia';c.textAlign='center';c.fillText('TUZLA',512,128);
       c.fillStyle='#e9c48c';c.font='36px Arial';c.fillText('T R A N S P O R T  L L C',512,190);
       const tex=new THREE.CanvasTexture(logoCanvas);tex.colorSpace=THREE.SRGBColorSpace;
+      applyBrandImage = () => {
+        if (!brandImage || !brandImage.naturalWidth || !brandImage.naturalHeight) return;
+        c.clearRect(0, 0, 1024, 256);
+        const ratio = Math.min(300 / brandImage.naturalWidth, 184 / brandImage.naturalHeight);
+        const w = brandImage.naturalWidth * ratio, h = brandImage.naturalHeight * ratio;
+        c.drawImage(brandImage, 168 - w / 2, 128 - h / 2, w, h);
+        c.fillStyle = '#f7eee0'; c.font = 'bold 112px Georgia'; c.textAlign = 'center';
+        c.fillText('TUZLA', 650, 128, 650);
+        c.fillStyle = '#e9c48c'; c.font = '36px Arial';
+        c.fillText('T R A N S P O R T  L L C', 650, 190, 650);
+        tex.needsUpdate = true;
+      };
       const labelMat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
       for(const side of [-1,1]){
         const m=new THREE.Mesh(new THREE.PlaneGeometry(3.55,.89),labelMat);m.position.set(-2.7,2.47,side*1.126);m.rotation.y=side<0?Math.PI:0;truck.add(m);
@@ -402,7 +416,9 @@ function HeroSection3D({ ready = true, onSceneReady }) {
       start();
     }
     cleanup = ()=>{
-      disposed=true;stop();observer?.disconnect();resize?.disconnect();window.removeEventListener('resize',size);
+      disposed=true;
+      if (brandImage) { brandImage.onload = null; brandImage.onerror = null; }
+      stop();observer?.disconnect();resize?.disconnect();window.removeEventListener('resize',size);
       window.removeEventListener('scroll',leave);document.removeEventListener('visibilitychange',updateActivity);motion.removeEventListener?.('change',updateActivity);
       surface.removeEventListener('pointerenter',enter);surface.removeEventListener('pointermove',move);surface.removeEventListener('pointerleave',leave);renderer.domElement.removeEventListener('webglcontextlost',lost);
       const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -414,11 +430,23 @@ function HeroSection3D({ ready = true, onSceneReady }) {
       renderer.forceContextLoss();
       if(host.contains(renderer.domElement))host.removeChild(renderer.domElement);
     };
+    // Load the existing Navbar asset asynchronously, without blocking the intro.
+    if (applyBrandImage) {
+      brandImage = new Image();
+      brandImage.onload = () => {
+        if (disposed) return;
+        applyBrandImage();
+        if (visible && !document.hidden) renderer.render(scene, camera);
+      };
+      brandImage.onerror = () => { /* Keep the original TUZLA wordmark. */ };
+      brandImage.src = '/logo.png';
+    }
     // size() already draws the first frame before announcing readiness.
     start(); setLoaded(true);
     return cleanup;
     } catch (error) {
       console.warn('Tuzla hero: WebGL unavailable; showing lightweight fallback.', error);
+      if (brandImage) { brandImage.onload = null; brandImage.onerror = null; }
       if (cleanup) cleanup();
       else {
         const geometries = new Set(), materials = new Set(), textures = new Set();
@@ -439,7 +467,7 @@ function HeroSection3D({ ready = true, onSceneReady }) {
 
   const handleSubmit = useCallback((event) => {
     event.preventDefault();
-    setFeedback('Contact form is not connected yet. No information has been sent.');
+    setFeedback('Preview message: Thanks! Our team will reach out to you soon. No inquiry was sent.');
   }, []);
   return (
     <section className="tuzla-premium-hero" ref={view} aria-label="Tuzla transportation management">
@@ -456,6 +484,7 @@ function HeroSection3D({ ready = true, onSceneReady }) {
           <input placeholder="Your Name" name="name" required aria-label="Your name" />
           <input placeholder="Email Address" type="email" name="email" required aria-label="Email address" />
           <button type="submit" className="tph-cta">Get Started <span aria-hidden="true">↗</span></button>
+          <p className="tph-feedback">Preview only: this form does not send information.</p>
           {feedback && <p className="tph-feedback" role="status">{feedback}</p>}
         </form>
       </div>

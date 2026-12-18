@@ -8,3 +8,5 @@
   .nav nav { width: 100%; justify-content: space-between; }
 }
 .nav nav a[href$="/shippers"][aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+.nav nav a[aria-current="page"]:not(.cta-s) { text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 1080px) { .nav { flex-wrap: wrap; gap: 12px; } .nav nav { flex-wrap: wrap; gap: 12px; } }

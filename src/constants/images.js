@@ -1,0 +1,15 @@
+export const images = {
+ logo: '/logo.png',
+ home: '/images/home/home-hero.jpg',
+ logistics: '/images/home/home-logistics.jpg',
+ about: '/images/about/about-truck.jpg',
+ fleet: '/images/fleet/fleet-hero.jpg',
+ fleetTruck: '/images/fleet/fleet-truck.jpg',
+ careers: '/images/careers/careers-hero.jpg',
+ contact: '/images/contact/contact-truck.png',
+ ftl: '/images/shippers/shipper-ftl.png',
+ ltl: '/images/shippers/shipper-ltl.png',
+ temperature: '/images/shippers/shipper-temperature.png',
+ shipper: '/images/shippers/shipper-hero.png',
+ carrier: '/images/carriers/carrier-hero.png',
+};

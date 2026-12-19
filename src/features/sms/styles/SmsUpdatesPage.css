@@ -1,0 +1,37 @@
+/* Scoped to SMS Updates: existing Tuzla palette and typography. */
+.sms-page { background:var(--ivory); color:var(--espresso); font:400 15px/1.7 var(--body); }
+.sms-page .sms-wrap { width:min(1240px, 86vw); margin-inline:auto; }
+.sms-page .sms-hero { background:var(--espresso); color:var(--ivory); padding:clamp(54px,7vw,110px) 0; }
+.sms-page h1 { max-width:950px; font:600 clamp(44px,6vw,88px)/1.02 var(--heading); letter-spacing:-.02em; }
+.sms-page h1 em { color:var(--gold); font-style:normal; }
+.sms-page .sms-hero p { max-width:720px; color:#ead8c4; margin-top:24px; font-size:clamp(15px,1.4vw,19px); }
+.sms-page .sms-section { padding:clamp(46px,6vw,88px) 0; }
+.sms-page .sms-opt-grid,.sms-page .sms-sample-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(28px,5vw,80px); align-items:start; }
+.sms-page h2 { font:600 clamp(30px,3.5vw,52px)/1.1 var(--heading); margin:0 0 16px; }
+.sms-page h3 { font:600 16px/1.4 var(--body); margin:0 0 8px; }
+.sms-page p { color:var(--muted); }
+.sms-page a:not(.sms-phone-link) { color:var(--copper); text-decoration:underline; text-underline-offset:3px; }
+.sms-page .sms-form { padding:0; min-width:0; }
+.sms-page .sms-form h2,.sms-page .sms-methods h2 { font-size:clamp(27px,2.6vw,38px); }
+.sms-page .sms-form fieldset { min-width:0; border:0; padding:0; margin:22px 0 0; display:grid; gap:9px; }
+.sms-page .sms-form fieldset > label { font-size:13px; font-weight:600; margin-top:6px; }
+.sms-page .sms-form fieldset > input { width:100%; min-width:0; padding:11px 12px; background:#fff; color:var(--espresso); border:1px solid #cbb9a5; border-radius:4px; font:inherit; }
+.sms-page input:focus-visible,.sms-page button:focus-visible,.sms-page a:focus-visible { outline:2px solid var(--copper); outline-offset:3px; }
+.sms-page .sms-consent { display:flex; gap:12px; align-items:flex-start; margin:12px 0; padding:15px; background:#eee8e1; font-size:13px; line-height:1.65; }
+.sms-page .sms-consent input { flex:none; width:17px; height:17px; margin-top:4px; accent-color:var(--copper); cursor:pointer; }
+.sms-page .sms-consent label { cursor:pointer; }
+.sms-page .sms-consent p { margin-top:6px; }
+.sms-page .sms-button { background:var(--copper); color:#fff; border:0; border-radius:3px; padding:14px 18px; font:600 13px var(--body); cursor:pointer; transition:background .2s; }
+.sms-page .sms-button:hover { background:var(--espresso); }.sms-page .sms-button:disabled { opacity:.6; cursor:wait; }
+.sms-page .sms-notice { margin-top:12px; padding:10px 12px; background:#eee8e1; color:var(--muted); font-size:13px; }
+.sms-page .sms-phone-panel { background:var(--espresso); padding:clamp(22px,3vw,38px); color:var(--ivory); border-radius:5px; }
+.sms-page .sms-phone-panel strong { color:var(--gold); font-weight:400; }.sms-page .sms-phone-panel p { color:#ead8c4; }.sms-page .sms-phone-panel a:not(.sms-phone-link) { color:var(--gold); }
+.sms-page .sms-phone-link { display:inline-block; margin-top:18px; color:var(--espresso); background:var(--gold); padding:8px 14px; border-radius:3px; }
+.sms-page .sms-method-copy { padding:28px 0 0; }.sms-page .sms-method-copy h3 { margin-top:22px; }
+.sms-page .sms-program { background:#eee8e1; }.sms-page .sms-terms-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:30px; }
+.sms-page .sms-term { padding:24px; background:#fff; border-radius:5px; }.sms-page .sms-term h3 { color:var(--copper); font:600 13px var(--body); }
+.sms-page .sms-policy-links { margin-top:24px; }.sms-page .sms-samples { background:#fff; }.sms-page .sms-message-list { display:grid; gap:15px; }
+.sms-page .sms-message h3 { font-size:12px; color:var(--copper); }.sms-page .sms-message p { background:#eee8e1; border-radius:0 12px 12px 12px; padding:15px 18px; }
+@media(max-width:850px) { .sms-page .sms-opt-grid,.sms-page .sms-sample-grid { grid-template-columns:1fr; } .sms-page .sms-wrap { width:90%; } }
+@media(max-width:560px) { .sms-page .sms-terms-grid { grid-template-columns:1fr; } .sms-page .sms-term { padding:18px; } }
+@media(prefers-reduced-motion:reduce) { .sms-page .sms-button { transition:none; } }

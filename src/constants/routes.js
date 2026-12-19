@@ -1,0 +1,13 @@
+export const homePath = '/';
+export const aboutPath = '/about';
+export const servicesPath = '/services';
+export const fleetPath = '/fleet';
+export const shippersPath = '/shippers';
+export const carriersPath = '/carriers';
+export const contactPath = '/contact';
+export const quotePath = '/request-a-quote';
+export const careersPath = '/careers';
+export const privacyPath = '/privacy-policy';
+export const termsPath = '/terms-and-conditions';
+export const smsPath = '/sms-updates';
+export const homeAnchor = id => `/#${id}`;

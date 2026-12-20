@@ -1,6 +1,6 @@
 export const images = {
  logo: '/logo.png',
- home: '/images/home/home-hero.jpg',
+ home: '/images/home/home-hero.jpeg',
  logistics: '/images/home/home-logistics.jpg',
  about: '/images/about/about-truck.jpg',
  fleet: '/images/fleet/fleet-hero.jpg',

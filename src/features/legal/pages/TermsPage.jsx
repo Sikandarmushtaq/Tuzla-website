@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import LegalPage from '../../../layouts/LegalLayout';
 import { contactPath, privacyPath, smsPath } from '../../../constants/routes';
+import { company } from '../../../constants/company';
 import { smsJoinEnabled, smsPhone } from '../../sms/data';
 const sections = [
  {id:'acceptance',title:'Acceptance of these terms',body:<p>These Terms &amp; Conditions govern your use of the Tuzla Transport LLC website and services, including trailer rentals where separately offered and agreed. By using the website, submitting a form, opting in to SMS, or entering a rental agreement, you agree to the applicable Terms and our <Link to={privacyPath}>Privacy Policy</Link>. If you do not agree, please do not use the Services.</p>},
@@ -15,6 +16,6 @@ const sections = [
  {id:'termination',title:'Termination',body:<p>We may suspend or end a rental or refuse service where these Terms or a signed agreement are breached, where required by law or insurers, or where fraud or misuse is reasonably suspected. Completed rental periods remain billable as provided in the agreement.</p>},
  {id:'law',title:'Governing law',body:<p>The governing law and dispute-resolution venue for any rental or service agreement are those specified in the applicable signed agreement, subject to applicable law.</p>},
  {id:'changes',title:'Changes to these terms',body:<p>We may update these Terms from time to time. Changes apply as permitted by law and the applicable agreement. A last-updated date should be published when the final terms are approved.</p>},
- {id:'contact',title:'Contact',body:<><p>Questions about these Terms? Contact Tuzla Transport LLC, Fort Worth, Texas, through our <Link to={contactPath}>Contact Us page</Link>.</p><p><Link to={privacyPath}>Privacy Policy</Link> · <Link to={smsPath}>SMS Updates</Link></p></>}
+ {id:'contact',title:'Contact',body:<><p>Questions about these Terms? Contact {company.name}, {company.address}, via our <Link to={contactPath}>Contact Us page</Link>, email <a href={`mailto:${company.email}`}>{company.email}</a>, or call <a href={company.phoneHref}>{company.phone}</a>.</p><p><Link to={privacyPath}>Privacy Policy</Link> · <Link to={smsPath}>SMS Updates</Link></p></>}
 ];
 export default function TermsPage(){return <LegalPage kind="terms" title="Terms and Conditions" intro="Draft for review: website use, service SMS communications and trailer rental terms where applicable. Rental-specific provisions are subject to the applicable signed agreement." sections={sections}/>;}

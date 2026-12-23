@@ -1,12 +1,11 @@
-// Sample values: replace with client-confirmed contact and fleet details before launch.
 export const company = {
   name: "Tuzla Transport LLC",
   location: "Fort Worth, Texas",
-  address: "Fort Worth, TX 76102, United States",
-  phone: "(817) 555-0142",
-  phoneHref: "tel:+18175550142",
-  email: "info@tuzlatransport.example",
-  hours: "Monday – Friday, 8 AM – 6 PM CT",
+  address: "4513 Regal Ridge Drive, Apt #3801, Fort Worth, TX 76119",
+  phone: "817-647-0793",
+  phoneHref: "tel:+18176470793",
+  email: "Info@tuzlat.com",
+  hours: "Open 24/7",
   usdot: "4139797",
   mc: "1587031",
   tagline: "Your Trust Is Our Strength",

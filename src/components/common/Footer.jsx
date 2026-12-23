@@ -6,7 +6,7 @@ import { mainNav, legalNav } from '../../constants/navigation';
 import { quotePath, careersPath } from '../../constants/routes';
 
 const footerContact = [
-  ['Office', 'Info@tuzlat.com'],
+  ['Office', company.email],
   ['Dispatch', 'Dispatchtm1@tuzlat.com'],
   ['Safety & Compliance', 'Tuzla.transport.sc@gmail.com'],
   ['Secondary email', 'Tuzlatransport.m@gmail.com'],
@@ -43,25 +43,41 @@ export default function Footer() {
             </Link>
           ))}
         </div>
-        <div>
+        <div className="footer-contact">
           <h3>Get in touch</h3>
-          {footerContact.map(([label, email]) => (
-            <p key={label}>
-              <strong>{label}</strong>
-              <br />
-              <a href={`mailto:${email}`}>{email}</a>
-            </p>
-          ))}
-          <p>
-            <strong>Phone</strong>
-            <br />
-            <a href="tel:+18176470793">817-647-0793</a>
-          </p>
-          <p>
-            <strong>Phone</strong>
-            <br />
-            <a href="tel:+18178866968">817-886-6968</a>
-          </p>
+          <div className="footer-contact-grid">
+            <div>
+              <p>
+                <strong>Address</strong>
+                <br />
+                {company.address}
+              </p>
+              <p>
+                <strong>Business hours</strong>
+                <br />
+                {company.hours}
+              </p>
+              <p>
+                <strong>Phone</strong>
+                <br />
+                <a href={company.phoneHref}>{company.phone}</a>
+              </p>
+              <p>
+                <strong>Phone</strong>
+                <br />
+                <a href="tel:+18178866968">817-886-6968</a>
+              </p>
+            </div>
+            <div>
+              {footerContact.map(([label, email]) => (
+                <p key={label}>
+                  <strong>{label}</strong>
+                  <br />
+                  <a href={`mailto:${email}`}>{email}</a>
+                </p>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <div className="container footer-bottom">

@@ -1,11 +1,7 @@
 export const modes = [
-  ['Full Truckload (FTL)', 'Dedicated trailer capacity for full shipments.'],
-  ['Less-than-Truckload (LTL)', 'Flexible capacity for smaller shipments.'],
+  ['53ft Dry Van', 'Enclosed 53-foot dry van capacity for general and palletized freight.'],
+  ['26ft Non-CDL Box Truck', 'Flexible 26-foot non-CDL box truck loads for commercial and regional routes.'],
   ['Flatbed', 'Transportation for open-deck and oversized freight.'],
-  ['Temperature Controlled', 'Freight requiring controlled temperatures.'],
-  ['Produce', 'Transportation for fresh and perishable goods.'],
-  ['Managed Transportation', 'Coordinated freight planning and execution.'],
-  ['Expedited', 'Time-sensitive transportation solutions.']
 ];
 export const benefits = [
   ['Strategic Partnership', 'We work with carriers to solve logistics challenges and build lasting relationships.'],

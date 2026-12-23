@@ -21,7 +21,7 @@ export default function CoreSolutions({ selected, onSelect }) {
   return <section id="core-solutions" className="sec ship-core" aria-labelledby="ship-core-title">
     <div className="ship-core__menu"><p className="ey rv">CORE SOLUTIONS</p><h2 id="ship-core-title" className="rv">Capacity for every challenge.</h2>
       <div className="ship-options rv" role="group" aria-label="Choose a freight solution">
-        {ids.map(id => { const item = services.find(s => s.id === id); return <button type="button" key={id} aria-pressed={id === service.id} onClick={() => onSelect(id)}><span>{item.code}</span>{id === 'ltl' ? 'LTL Consolidation' : item.title}<span aria-hidden="true">→</span></button>; })}
+        {ids.map(id => { const item = services.find(s => s.id === id); return <button type="button" key={id} aria-pressed={id === service.id} onClick={() => onSelect(id)}><span>{item.code}</span>{item.title}<span aria-hidden="true">→</span></button>; })}
       </div>
     </div>
     <div className="rv"><div ref={detail} className="ship-core__detail" aria-live="polite">

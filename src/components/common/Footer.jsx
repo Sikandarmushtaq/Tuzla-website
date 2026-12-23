@@ -52,8 +52,16 @@ export default function Footer() {
               <a href={`mailto:${email}`}>{email}</a>
             </p>
           ))}
-          <a href="tel:+18176470793">817-647-0793</a>
-          <a href="tel:+18178866968">817-886-6968</a>
+          <p>
+            <strong>Phone</strong>
+            <br />
+            <a href="tel:+18176470793">817-647-0793</a>
+          </p>
+          <p>
+            <strong>Phone</strong>
+            <br />
+            <a href="tel:+18178866968">817-886-6968</a>
+          </p>
         </div>
       </div>
       <div className="container footer-bottom">

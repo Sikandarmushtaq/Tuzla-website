@@ -1,10 +1,11 @@
 import React from 'react';
+import { images as siteImages } from '../../../constants/images';
 
 const images = {
-  hero: { src: '/images/shippers/shipper-hero.png', alt: 'Freight truck traveling on a highway' },
-  ftl: { src: '/images/shippers/shipper-ftl.png', alt: 'Full truckload freight transportation' },
-  temperature: { src: '/images/shippers/shipper-temperature.png', alt: 'Refrigerated freight trailer' },
-  ltl: { src: '/images/shippers/shipper-ltl.png', alt: 'Consolidated freight at a warehouse' },
+  hero: { src: siteImages.shipper, alt: 'Freight truck traveling on a highway', position: 'center 75%' },
+  'dry-van': { src: siteImages.dryVan, alt: '53ft dry van freight transportation', position: 'center 74%' },
+  'box-truck': { src: siteImages.boxTruck, alt: '26ft non-CDL box truck freight delivery', position: 'center 82%' },
+  flatbed: { src: siteImages.flatbed, alt: 'Flatbed freight transportation', position: 'center 62%' },
 };
 
 export default function FreightVisual({ variant = 'hero' }) {
@@ -18,6 +19,7 @@ export default function FreightVisual({ variant = 'hero' }) {
         height={1000}
         loading={variant === 'hero' ? 'eager' : 'lazy'}
         decoding="async"
+        style={{ objectPosition: image.position }}
       />
     </figure>
   );

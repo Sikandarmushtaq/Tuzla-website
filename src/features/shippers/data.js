@@ -1,13 +1,9 @@
 export const services = [
-  { id: 'ftl', code: 'FTL', title: 'Full Truckload (FTL)', description: 'Stop dealing with costly delays and inefficiencies. Gain better visibility, control, and flexibility over your full truckload shipments from pickup to delivery.' , detail: 'Dedicated capacity • Direct routes • Shipment visibility' },
-  { id: 'ltl', code: 'LTL', title: 'Less-than-Truckload (LTL)', description: 'Consolidate smaller shipments with flexible capacity and coordinated freight planning to make better use of transportation resources.', detail: 'Consolidation • Flexible capacity • Cost efficiency' },
-  { id: 'flatbed', code: 'FLT', title: 'Flatbed', description: 'Coordinate freight that requires open-deck equipment and specialized loading, with planning matched to your shipment requirements.', detail: 'Open-deck equipment • Load planning • Coordination' },
-  { id: 'temperature', code: 'TMP', title: 'Temperature Controlled', description: 'Move temperature-sensitive freight with coordinated equipment, shipment visibility and support throughout the journey.', detail: 'Temperature-sensitive freight • Visibility • Support' },
-  { id: 'produce', code: 'PRD', title: 'Produce', description: 'Plan time-sensitive produce shipments with the right capacity and coordinated pickup and delivery.', detail: 'Fresh freight • Scheduling • Delivery coordination' },
-  { id: 'managed', code: 'MGT', title: 'Managed Transportation', description: 'Simplify freight operations with transportation planning, carrier coordination and technology-driven reporting.', detail: 'TMS • Carrier coordination • Analytics' },
-  { id: 'expedited', code: 'EXP', title: 'Expedited', description: 'Coordinate urgent shipments with responsive support, suitable capacity and focused delivery planning.', detail: 'Time-sensitive freight • Rapid coordination • Updates' },
+  { id: 'dry-van', code: '53FT', title: '53ft Dry Van', description: 'Reliable enclosed 53-foot dry van capacity for general freight, palletized cargo and full truckload shipments from pickup to delivery.', detail: '53ft enclosed trailers • Direct routes • Shipment visibility' },
+  { id: 'box-truck', code: '26FT', title: '26ft Non-CDL Box Truck', description: 'Flexible 26-foot non-CDL box truck transportation for commercial, regional and dock-to-dock deliveries with straightforward scheduling.', detail: '26ft box trucks • Non-CDL capacity • Flexible delivery' },
+  { id: 'flatbed', code: 'FLT', title: 'Flatbed', description: 'Open-deck flatbed transportation for freight that requires side or overhead loading, with planning matched to your shipment requirements.', detail: 'Open-deck equipment • Load planning • Coordination' },
 ];
-export const coreIds = ['ftl', 'temperature', 'ltl'];
+export const coreIds = ['dry-van', 'box-truck', 'flatbed'];
 export const advantages = [
   ['Cloud Based TMS', 'Gain access to our cloud-based transportation management system (TMS), built to optimize your network and deliver cost savings and operational efficiencies.'],
   ['Real-Time Analytics & Reporting', 'Gain visibility into your shipments with advanced tracking, data insights, and reporting tools that help you optimize your freight strategy.'],

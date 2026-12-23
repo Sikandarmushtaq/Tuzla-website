@@ -13,18 +13,18 @@ export const company = {
 };
 export const fleet = [
   {
-    name: "Highway tractors",
-    count: 12,
-    detail: "Heavy-duty sleeper tractors for long-haul freight.",
-  },
-  {
-    name: "Dry van trailers",
+    name: "53ft Dry Van",
     count: 18,
-    detail: "Enclosed 53-foot trailers for general cargo.",
+    detail: "Enclosed 53-foot dry van trailers for general and palletized cargo.",
   },
   {
-    name: "Refrigerated trailers",
+    name: "26ft Non-CDL Box Truck",
+    count: 12,
+    detail: "26-foot non-CDL box trucks for commercial and regional deliveries.",
+  },
+  {
+    name: "Flatbed",
     count: 6,
-    detail: "Temperature-controlled equipment for sensitive freight.",
+    detail: "Open-deck flatbed trailers for equipment and specialized loads.",
   },
 ];

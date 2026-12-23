@@ -10,7 +10,7 @@ import '../styles/ShippersPage.css';
 
 export default function ShippersPage() {
   const root = useRef(null);
-  const [selected, setSelected] = useState('ftl');
+  const [selected, setSelected] = useState('dry-van');
   useRouteAnimations(root, true);
   useEffect(() => { const previous = document.title; document.title = 'Shippers | Tuzla Transport LLC'; return () => { document.title = previous; }; }, []);
   return <main className="ship-page" ref={root}>

@@ -1,16 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { privacyPath, termsPath, contactPath } from '../../../constants/routes';
-import { programTerms, smsJoinEnabled, smsPhone } from '../data';
+import { programTerms } from '../data';
+import { company } from '../../../constants/company';
 
 export function SmsOptInMethods() {
   return <aside className="sms-methods rv">
-    <div className="sms-phone-panel">
-      <h2>{smsJoinEnabled ? <>Text <strong>JOIN</strong> to {smsPhone}</> : 'Opt in from your phone'}</h2>
-      {smsJoinEnabled ? <p>Text JOIN to the number above to request service SMS from Tuzla Transport LLC. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</p> : <p>Text-message enrollment will be available after our SMS number and JOIN keyword are configured. <Link to={contactPath}>Contact us</Link> for assistance.</p>}
-      {smsJoinEnabled && <a className="sms-phone-link" href={`sms:${smsPhone.replace(/[^+0-9]/g, '')}?body=JOIN`}>Open messaging app</a>}
-    </div>
-    <div className="sms-method-copy"><h2>Two ways to opt in</h2><h3>Web form</h3><p>Use the online form on this page or the optional SMS consent box on our Contact page. The box is never pre-checked and is not required to submit a contact inquiry.</p><h3>Text a keyword</h3><p>{smsJoinEnabled ? `Text JOIN to ${smsPhone} from the phone you want updates on.` : 'Keyword enrollment is pending setup.'} An active program provides confirmation and program terms.</p></div>
+    <div className="sms-method-copy"><h2>How to opt in</h2><h3>Website form</h3><p>Use the online form on this page or the optional SMS consent box on our website forms. The box is never pre-checked and is not required to submit a contact inquiry.</p><p>For assistance, reply HELP, call <a href={company.phoneHref}>{company.phone}</a> or email <a href={`mailto:${company.email}`}>{company.email}</a>. You can also visit our <Link to={contactPath}>Contact Us page</Link>.</p></div>
   </aside>;
 }
 export default function SmsProgram() {

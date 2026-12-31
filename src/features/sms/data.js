@@ -1,9 +1,9 @@
 import { company } from '../../constants/company';
-export const smsConsentVersion = 'tuzla-service-sms-v3';
-export const smsConsentText = 'By checking this box, I agree to receive conversational and informational text messages from Tuzla Transport LLC at the phone number provided above, including shipment confirmations, pickup and delivery reminders, logistics, dispatch and freight updates, account and billing notifications, and customer-care replies. Message frequency may vary. Message and data rates may apply. For assistance, reply HELP, call 817-647-0793 or email Info@tuzlat.com. Reply STOP to opt out of receiving text messages. SMS consent is optional and is not a condition of purchase.';
+export const smsConsentVersion = 'tuzla-service-sms-v4';
+export const smsConsentText = 'Yes, I consent to receive automated text messages, including shipment confirmations, pickup and delivery reminders, logistics, dispatch and freight updates, appointment reminders, follow-up messages, account and billing notifications, customer-care replies, and employment-related updates (where applicable), from Tuzla Transport LLC at the phone number provided. Consent is optional and not a condition of purchase. Msg & data rates may apply. Msg frequency varies. Reply STOP to cancel or HELP for help. For assistance, call 817-647-0793 or email Info@tuzlat.com.';
 export const programTerms = [
  ['Program name', 'Tuzla Transport LLC SMS Updates'],
- ['Message types', 'Conversational and informational messages, including shipment confirmations, pickup and delivery reminders, logistics, dispatch and freight updates, account and billing notifications, and customer-care replies. No marketing or promotional messages under this program.'],
+ ['Message types', 'Conversational and informational messages, including shipment confirmations, pickup and delivery reminders, logistics, dispatch and freight updates, account and billing notifications, customer-care replies, appointment reminders, follow-up messages, and employment-related updates where applicable. No marketing or promotional messages under this program.'],
  ['Opt-in method', 'Website forms only. Enter your mobile number and optionally check the SMS consent box. Consent is not required to submit an inquiry.'],
  ['Frequency', 'Message frequency may vary.'],
  ['Cost', 'Message and data rates may apply according to your mobile carrier plan.'],

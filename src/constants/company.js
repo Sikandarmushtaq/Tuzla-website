@@ -5,6 +5,7 @@ export const company = {
   phone: "817-647-0793",
   phoneHref: "tel:+18176470793",
   email: "Info@tuzlat.com",
+  secondaryEmail: "Tuzlatransport.m@gmail.com",
   hours: "Open 24/7",
   usdot: "4139797",
   mc: "1587031",

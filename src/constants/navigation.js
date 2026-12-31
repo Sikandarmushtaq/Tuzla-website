@@ -4,4 +4,4 @@ export const mainNav = [
  ['Our Fleet',paths.fleetPath],['Shippers',paths.shippersPath],['Carriers',paths.carriersPath],
  ['Careers',paths.careersPath],['Contact',paths.contactPath],
 ];
-export const legalNav = [['SMS Updates',paths.smsPath],['Privacy Policy',paths.privacyPath],['Terms & Conditions',paths.termsPath]];
+export const legalNav = [['SMS Updates',paths.smsPath],['Privacy Policy',paths.privacyPath],['SMS Terms & Conditions',paths.termsPath]];

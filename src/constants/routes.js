@@ -9,5 +9,6 @@ export const quotePath = '/request-a-quote';
 export const careersPath = '/careers';
 export const privacyPath = '/privacy-policy';
 export const termsPath = '/terms-and-conditions';
+export const smsTermsPath = '/sms-terms-of-use';
 export const smsPath = '/sms-updates';
 export const homeAnchor = id => `/#${id}`;

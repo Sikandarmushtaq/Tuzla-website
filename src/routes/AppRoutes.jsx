@@ -14,5 +14,5 @@ import PrivacyPage from '../features/legal/pages/PrivacyPage';
 import TermsPage from '../features/legal/pages/TermsPage';
 import SmsUpdatesPage from '../features/sms/pages/SmsUpdatesPage';
 import * as p from '../constants/routes';
-const pages=[[p.homePath,HomePage],[p.aboutPath,AboutPage],[p.servicesPath,ServicesPage],[p.fleetPath,FleetPage],[p.shippersPath,ShippersPage],[p.carriersPath,CarriersPage],[p.contactPath,ContactPage],[p.quotePath,QuotePage],[p.careersPath,CareersPage],[p.privacyPath,PrivacyPage],[p.termsPath,TermsPage],[p.smsPath,SmsUpdatesPage]];
+const pages=[[p.homePath,HomePage],[p.aboutPath,AboutPage],[p.servicesPath,ServicesPage],[p.fleetPath,FleetPage],[p.shippersPath,ShippersPage],[p.carriersPath,CarriersPage],[p.contactPath,ContactPage],[p.quotePath,QuotePage],[p.careersPath,CareersPage],[p.privacyPath,PrivacyPage],[p.termsPath,TermsPage],[p.smsTermsPath,TermsPage],[p.smsPath,SmsUpdatesPage]];
 export default function AppRoutes(){return <Routes><Route element={<SiteLayout/>}>{pages.map(([path,Page])=><Route key={path} path={path} element={<Page/>}/>)}<Route path="*" element={<Navigate to="/" replace/>}/></Route></Routes>}

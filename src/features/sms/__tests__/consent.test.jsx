@@ -13,7 +13,7 @@ test('consent is optional, unchecked by default, labeled, and links to both poli
   expect(checkbox.checked).toBe(false);
   expect(checkbox.required).toBe(false);
   expect(screen.getByRole('link', {name:'Privacy Policy'}).getAttribute('href')).toBe('/privacy-policy');
-  expect(screen.getByRole('link', {name:'Terms & Conditions'}).getAttribute('href')).toBe('/terms-and-conditions');
+  expect(screen.getByRole('link', {name:'SMS Terms & Conditions'}).getAttribute('href')).toBe('/terms-and-conditions');
   fireEvent.click(checkbox);
   expect(checkbox.checked).toBe(true);
 });
